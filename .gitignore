@@ -21,3 +21,7 @@ web/dist/
 
 # Notas locales
 leer.txx
+
+# Python
+__pycache__/
+*.pyc
