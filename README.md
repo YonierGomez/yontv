@@ -107,10 +107,18 @@ No hay variables de entorno. Las fuentes se agregan desde Ajustes dentro de la a
 
 | Dato | Dónde se guarda |
 |---|---|
-| Android: fuentes, favoritos, progreso | `SharedPreferences` de la app |
-| PWA: fuentes, favoritos, progreso | `localStorage` del navegador |
+| Android: listas, favoritos y progreso | `SharedPreferences` de la app, **cifrado** con AES-256-GCM. La clave está en el Android Keystore |
+| PWA: listas, favoritos y progreso | `localStorage` del navegador, **cifrado** con AES-256-GCM (WebCrypto). La clave no extraíble está en IndexedDB |
 
-Las contraseñas de Xtream se guardan sin cifrar en el dispositivo, y las peticiones Xtream van en la URL, como exige ese protocolo. La app Android permite tráfico HTTP sin cifrar (`usesCleartextTraffic`) porque muchos servidores IPTV no usan HTTPS. Úsala con credenciales que puedas revocar.
+En disco no queda ninguna URL, usuario ni contraseña legible. Si tenías datos de una versión anterior, se migran cifrados la primera vez que abres la app.
+
+Límites del cifrado:
+
+- **PWA y HTTPS:** WebCrypto solo existe en `https://` o `localhost`. Si abres la PWA por `http://` en otro host, el navegador no puede cifrar y YonTV no guarda nada: tus listas viven en memoria y se pierden al cerrar. Ajustes muestra un aviso en ese caso. Sirve la PWA por HTTPS para conservarlas.
+- **Datos viejos en `http://`:** si ya tenías datos sin cifrar de una versión anterior y abres la PWA por `http://`, esos datos siguen sin cifrar en el navegador hasta que la abras una vez por HTTPS.
+- **Script malicioso:** el cifrado protege los datos en disco, no frente a código que corra dentro de la misma página. Por eso la app no carga scripts de terceros.
+- **Android:** al cifrar con una clave del dispositivo, los datos no se pueden restaurar en otro equipo. Por eso se desactivó la copia de seguridad automática (`allowBackup="false"`).
+- **HTTP hacia el proveedor:** la app Android permite tráfico HTTP sin cifrar (`usesCleartextTraffic`) porque muchos servidores IPTV no usan HTTPS. Las peticiones Xtream llevan usuario y contraseña en la URL, como exige ese protocolo, así que viajan en claro si el servidor es `http://`. Úsala con credenciales que puedas revocar.
 
 ## Estructura
 

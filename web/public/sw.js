@@ -1,6 +1,6 @@
 // Service worker de YonTV: guarda solo la "carcasa" de la app (HTML, JS, CSS, íconos)
 // para que abra al instante y sin conexión. Nunca intercepta video ni recursos de otros dominios.
-const CACHE = "yontv-v5";
+const CACHE = "yontv-v6";
 const SCOPE = new URL(self.registration.scope).pathname;
 const SHELL = [SCOPE, `${SCOPE}manifest.webmanifest`, `${SCOPE}icon.svg`, `${SCOPE}icons/apple-touch-icon.png`];
 

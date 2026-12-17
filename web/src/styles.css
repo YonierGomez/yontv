@@ -16,7 +16,7 @@
   --red: #ff453a;
 
   --gutter: 20px;
-  --poster-w: 118px;
+  --poster-w: clamp(118px, 24vw, 168px); /* igual en teléfono, crece en tablet */
   --landscape-w: min(72vw, 300px);
   --gap: 12px;
   --radius: 10px;
@@ -29,8 +29,8 @@
 @media (min-width: 900px) {
   :root {
     --gutter: 56px;
-    --poster-w: 168px;
-    --landscape-w: 320px;
+    --poster-w: clamp(168px, 11vw, 300px);
+    --landscape-w: clamp(320px, 20vw, 520px);
     --gap: 22px;
     --radius: 12px;
   }
@@ -293,7 +293,7 @@ body::before {
 .grid { display: grid; gap: 18px var(--gap); }
 .grid-landscape { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
 .grid-poster { grid-template-columns: repeat(auto-fill, minmax(var(--poster-w), 1fr)); }
-@media (min-width: 900px) { .grid-landscape { grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); } }
+@media (min-width: 900px) { .grid-landscape { grid-template-columns: repeat(auto-fill, minmax(clamp(260px, 15vw, 360px), 1fr)); } }
 .grid-section .section-title:first-child { margin-top: 8px; }
 
 /* ---------- Buscar ---------- */
