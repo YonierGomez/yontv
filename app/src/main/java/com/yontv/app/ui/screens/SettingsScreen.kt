@@ -81,7 +81,7 @@ fun SettingsScreen(state: AppState, vm: AppViewModel) {
             SettingsSection(
                 title = "Listas de reproducción",
                 footer = "Agrega servidores o listas a los que tengas acceso. Todo, incluidas las contraseñas, " +
-                    "se guarda solo en este dispositivo.",
+                    "se guarda cifrado solo en este dispositivo.",
             ) {
                 if (state.playlists.isEmpty()) {
                     Text(

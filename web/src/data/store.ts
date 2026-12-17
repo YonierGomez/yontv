@@ -3,6 +3,7 @@ import { demoCatalog } from "./catalog";
 import { fetchPlaylist } from "./m3u";
 import { playlistId, type Content, type Episode, type Playlist, type PlaylistType, type Progress } from "./types";
 import { loadXtream, loadXtreamEpisodes, serverBase } from "./xtream";
+import { canEncrypt, decryptText, encryptText } from "./secureStorage";
 
 export interface PlaylistStatus {
   loading: boolean;
@@ -20,32 +21,81 @@ export interface State {
   seriesEpisodes: Record<string, Episode[]>;
   episodesLoading: Record<string, boolean>;
   episodesError: Record<string, string>;
+  /** "encrypted": se guarda cifrado. "memory": este navegador no puede cifrar, así que nada se escribe en disco. */
+  storage: "loading" | "encrypted" | "memory";
 }
 
-// Todo se guarda en el navegador de este dispositivo; nada se envía al servidor de YonTV.
-const KEY = "yontv:v1";
+// Lo que se guarda va cifrado (AES-256-GCM, ver secureStorage.ts) en el navegador de este dispositivo.
+// Nada se envía al servidor de YonTV. Si el navegador no puede cifrar, no se escribe nada en disco.
+const KEY = "yontv:v2";
+const LEGACY_KEY = "yontv:v1"; // versiones anteriores guardaban todo en texto plano
 
-function load(): State {
-  const empty: State = {
-    playlists: [], playlistContent: {}, playlistStatus: {}, favorites: [], progress: {},
-    seriesEpisodes: {}, episodesLoading: {}, episodesError: {},
-  };
+const empty: State = {
+  playlists: [], playlistContent: {}, playlistStatus: {}, favorites: [], progress: {},
+  seriesEpisodes: {}, episodesLoading: {}, episodesError: {}, storage: "loading",
+};
+
+let state: State = empty;
+const listeners = new Set<() => void>();
+const notify = () => listeners.forEach((l) => l());
+
+function parseSaved(json: string | null): Partial<State> {
   try {
-    const saved = JSON.parse(localStorage.getItem(KEY) ?? "{}");
-    return { ...empty, playlists: saved.playlists ?? [], favorites: saved.favorites ?? [], progress: saved.progress ?? {} };
+    const saved = JSON.parse(json ?? "{}");
+    return { playlists: saved.playlists ?? [], favorites: saved.favorites ?? [], progress: saved.progress ?? {} };
   } catch {
-    return empty;
+    return {};
   }
 }
 
-let state = load();
-const listeners = new Set<() => void>();
+/** Lee lo guardado (migrando lo viejo en texto plano). Debe terminar antes de mostrar la app. */
+export async function initStorage(): Promise<void> {
+  if (!canEncrypt()) {
+    // Sin HTTPS no hay WebCrypto. Se muestra lo que ya hubiera, pero no se escribe nada nuevo.
+    state = { ...empty, ...parseSaved(localStorage.getItem(LEGACY_KEY)), storage: "memory" };
+    notify();
+    return;
+  }
+  try {
+    const token = localStorage.getItem(KEY);
+    let saved: Partial<State> = {};
+    if (token) {
+      // Si no se puede descifrar (clave perdida) se empieza vacío, nunca con texto plano.
+      saved = parseSaved(await decryptText(token));
+    } else {
+      const legacy = localStorage.getItem(LEGACY_KEY);
+      if (legacy) {
+        saved = parseSaved(legacy);
+        localStorage.setItem(KEY, await encryptText(JSON.stringify(saved)));
+        localStorage.removeItem(LEGACY_KEY); // solo después de haber guardado la copia cifrada
+      }
+    }
+    state = { ...empty, ...saved, storage: "encrypted" };
+  } catch {
+    state = { ...empty, storage: "memory" };
+  }
+  notify();
+}
+
+let writing: Promise<void> = Promise.resolve();
+
+function persist() {
+  if (state.storage !== "encrypted") return;
+  const { playlists, favorites, progress } = state;
+  const json = JSON.stringify({ playlists, favorites, progress });
+  // Las escrituras se encadenan para que una antigua no pise a una más reciente.
+  writing = writing
+    .then(async () => localStorage.setItem(KEY, await encryptText(json)))
+    .catch(() => {
+      state = { ...state, storage: "memory" };
+      notify();
+    });
+}
 
 function set(patch: Partial<State>) {
   state = { ...state, ...patch };
-  const { playlists, favorites, progress } = state;
-  localStorage.setItem(KEY, JSON.stringify({ playlists, favorites, progress }));
-  listeners.forEach((l) => l());
+  persist();
+  notify();
 }
 
 export function useAppState(): State {

@@ -349,8 +349,15 @@ export function SettingsScreen() {
           })}
         </div>
         <p className="group-footer">
-          Todo, incluidas las contraseñas, se guarda solo en este dispositivo y el navegador se conecta directo al proveedor. En la
-          versión web el servidor debe usar https:// y permitir conexiones desde navegadores; si no, usa la app de Android.
+          {s.storage === "memory" ? (
+            <>
+              <strong>Este navegador no puede cifrar tus datos</strong> (necesita https:// o localhost), así que YonTV no guarda nada
+              en el dispositivo y tus listas se borran al cerrar. Abre YonTV por https:// para conservarlas cifradas.{" "}
+            </>
+          ) : (
+            <>Todo, incluidas las contraseñas, se guarda cifrado solo en este dispositivo. </>
+          )}
+          El navegador se conecta directo al proveedor, que debe permitir conexiones desde navegadores; si no, usa la app de Android.
         </p>
       </section>
 
