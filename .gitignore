@@ -1,0 +1,23 @@
+# Gradle / Android
+.gradle/
+.kotlin/
+build/
+app/build/
+local.properties
+*.apk
+*.aab
+*.jks
+*.keystore
+keystore.properties
+
+# Web
+web/node_modules/
+web/dist/
+
+# Sistema / editor
+.DS_Store
+.idea/
+*.iml
+
+# Notas locales
+leer.txx

@@ -1,0 +1,18 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Screen -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,38h40a4,4 0,0 1,4 4v22a4,4 0,0 1,-4 4h-40a4,4 0,0 1,-4 -4v-22a4,4 0,0 1,4 -4z" />
+    <!-- Play glyph -->
+    <path
+        android:fillColor="#0A84FF"
+        android:pathData="M49,45.5v15l12,-7.5z" />
+    <!-- Stand -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M44,72h20a1.5,1.5 0,0 1,0 3h-20a1.5,1.5 0,0 1,0 -3z" />
+</vector>

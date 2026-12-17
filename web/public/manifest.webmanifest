@@ -1,0 +1,19 @@
+{
+  "name": "YonTV",
+  "short_name": "YonTV",
+  "description": "Películas abiertas, series y TV en vivo con diseño estilo Apple TV.",
+  "id": "/yontv/",
+  "start_url": "/yontv/",
+  "scope": "/yontv/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#000000",
+  "theme_color": "#000000",
+  "lang": "es",
+  "categories": ["entertainment", "video"],
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
