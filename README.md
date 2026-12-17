@@ -90,6 +90,17 @@ python3 tools/xtream-mock.py 8081
 
 Después, en Ajustes de la app, agrega una fuente Xtream con servidor `localhost:8081`, usuario `demo` y contraseña `yontv2026`. En el emulador de Android usa `10.0.2.2:8081` como servidor.
 
+## Logo
+
+El logo es una pantalla de TV con una "Y" en degradado azul, con los colores del sistema de Apple. Se dibuja con trazos propios en `tools/gen_logo.py`, sin depender de ninguna fuente. Ese script genera el ícono adaptativo de Android (con su capa para íconos con tema), el banner de Google TV con el nombre y los SVG de la PWA. Si cambias el diseño, regenera todo desde la raíz del repo:
+
+```bash
+python3 tools/gen_logo.py       # Android + SVG de la PWA
+sh web/scripts/icons.sh         # PNG de la PWA (requiere rsvg-convert)
+```
+
+Con `YONTV_MARK=y python3 tools/gen_logo.py` se genera la variante con solo la "Y", sin la pantalla.
+
 ## Configuración
 
 No hay variables de entorno. Las fuentes se agregan desde Ajustes dentro de la app.
@@ -106,7 +117,7 @@ Las contraseñas de Xtream se guardan sin cifrar en el dispositivo, y las petici
 ```
 app/      App Android (Kotlin + Jetpack Compose + Media3)
 web/      PWA (React + Vite + hls.js), Dockerfile y nginx.conf
-tools/    Servidor Xtream de prueba
+tools/    Servidor Xtream de prueba y generador del logo (gen_logo.py)
 ```
 
 ## Licencia
