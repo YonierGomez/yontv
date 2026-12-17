@@ -168,6 +168,102 @@ const streamingLab: Content = {
   ],
 };
 
+
+const CLASSIC = "Cine clásico";
+const IA = "https://archive.org";
+
+const nightOfTheLivingDead = movie({
+  id: "night-of-the-living-dead",
+  title: "Night of the Living Dead",
+  description:
+    "Los muertos vuelven a la vida y un grupo de desconocidos se refugia en una granja de Pensilvania. El clásico de George A. Romero que inventó el cine de zombis moderno, en dominio público.",
+  year: 1968,
+  genres: [CLASSIC, "Terror"],
+  durationMin: 96,
+  rating: "+16",
+  posterUrl: `${IA}/services/img/1968-night-of-the-living-dead`,
+  backdropUrl: `${IA}/services/img/1968-night-of-the-living-dead`,
+  streamUrl: `${IA}/download/1968-night-of-the-living-dead/Night%20of%20the%20Living%20Dead%20%281968%29%20English.mp4`,
+  accent: "#8E8E93",
+});
+
+const plan9 = movie({
+  id: "plan-9",
+  title: "Plan 9 from Outer Space",
+  description:
+    "Unos alienígenas resucitan a los muertos para detener a la humanidad. La película de Ed Wood conocida como «la peor de la historia», convertida en clásico de culto de dominio público.",
+  year: 1959,
+  genres: [CLASSIC, "Ciencia ficción"],
+  durationMin: 79,
+  rating: "TP",
+  posterUrl: `${IA}/services/img/film-plan-9-from-outer-space`,
+  backdropUrl: `${IA}/services/img/film-plan-9-from-outer-space`,
+  streamUrl: `${IA}/download/film-plan-9-from-outer-space/FILM---%20PLAN%209%20FROM%20OUTER%20SPACE.mp4`,
+  accent: "#FFD60A",
+});
+
+const doa = movie({
+  id: "doa",
+  title: "D.O.A.",
+  description:
+    "Un contable envenenado tiene horas de vida para descubrir quién lo mató y por qué. Cine negro en estado puro, en dominio público.",
+  year: 1949,
+  genres: [CLASSIC, "Cine negro"],
+  durationMin: 83,
+  rating: "+12",
+  posterUrl: `${IA}/services/img/doa-1950_202506`,
+  backdropUrl: `${IA}/services/img/doa-1950_202506`,
+  streamUrl: `${IA}/download/doa-1950_202506/DOA%201950.mp4`,
+  accent: "#5E5CE6",
+});
+
+const nosferatu = movie({
+  id: "nosferatu",
+  title: "Nosferatu",
+  description:
+    "El conde Orlok viaja a Alemania sembrando la peste. La primera gran adaptación del mito vampírico, dirigida por F. W. Murnau en la era del cine mudo. Dominio público.",
+  year: 1922,
+  genres: [CLASSIC, "Terror"],
+  durationMin: 94,
+  rating: "+12",
+  posterUrl: `${IA}/services/img/nosferatu-1922_202611`,
+  backdropUrl: `${IA}/services/img/nosferatu-1922_202611`,
+  streamUrl: `${IA}/download/nosferatu-1922_202611/nosferatu%20%281922%29.mp4`,
+  accent: "#BF5AF2",
+});
+
+const charade = movie({
+  id: "charade",
+  title: "Charade",
+  description:
+    "Una viuda en París descubre que su marido escondía una fortuna robada y que todos la persiguen. Cary Grant y Audrey Hepburn en el suspense más elegante de los sesenta. Dominio público.",
+  year: 1963,
+  genres: [CLASSIC, "Suspense"],
+  durationMin: 113,
+  rating: "TP",
+  posterUrl: `${IA}/services/img/charade_fhd`,
+  backdropUrl: `${IA}/services/img/charade_fhd`,
+  streamUrl: `${IA}/download/charade_fhd/charade_fhd.mp4`,
+  accent: "#FF9F0A",
+});
+
+const hisGirlFriday = movie({
+  id: "his-girl-friday",
+  title: "His Girl Friday",
+  description:
+    "Un editor hará lo que sea para que su exmujer y mejor reportera no lo deje por otro. La comedia de diálogos más rápidos de Howard Hawks, con Cary Grant y Rosalind Russell. Dominio público.",
+  year: 1940,
+  genres: [CLASSIC, "Comedia"],
+  durationMin: 92,
+  rating: "TP",
+  posterUrl: `${IA}/services/img/HisGirlFriday`,
+  backdropUrl: `${IA}/services/img/HisGirlFriday`,
+  streamUrl: `${IA}/download/HisGirlFriday/MoviePowderPresentsHisGirlFriday_512kb.mp4`,
+  accent: "#30D158",
+});
+
+const classicMovies: Content[] = [nightOfTheLivingDead, plan9, doa, nosferatu, charade, hisGirlFriday];
+
 const NEWS_ES = "Noticias en español";
 const NEWS_WORLD = "Noticias internacionales";
 
@@ -191,8 +287,14 @@ const liveChannels: Content[] = [
     "Deutsche Welle auf Deutsch."),
   live("dw-docs", "DW Internacional", NEWS_WORLD, "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8", "#004E88",
     "Deutsche Welle: documentales y actualidad internacional."),
+  live("senal-colombia", "Señal Colombia", "Televisión pública", "https://streaming.rtvc.gov.co/TV_Senal_Colombia_live/smil:live.smil/playlist.m3u8", "#64D2FF",
+    "El canal público de RTVC: cultura, noticias y entretenimiento de Colombia."),
+  live("france24-en", "France 24 English", NEWS_WORLD, "https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_500.m3u8", "#0060AA",
+    "International news from Paris, in English."),
+  live("bloomberg-us", "Bloomberg TV", "Negocios", "https://bloomberg.com/media-manifest/streams/us.m3u8", "#0A84FF",
+    "Business and markets news, live from New York."),
 ];
 
 export const demoCatalog: Content[] = [
-  bigBuckBunny, elephantsDream, sintel, tearsOfSteel, angelOne, bipBop, blenderSeries, streamingLab, ...liveChannels,
+  bigBuckBunny, elephantsDream, sintel, tearsOfSteel, angelOne, bipBop, blenderSeries, streamingLab, ...classicMovies, ...liveChannels,
 ];

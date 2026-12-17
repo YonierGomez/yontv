@@ -14,7 +14,7 @@ Reproductor de TV en vivo, películas y series con una interfaz inspirada en App
 - **App Android** (`app/`): teléfono Android y dispositivos con Google TV / Android TV (Kotlin, Jetpack Compose, Media3).
 - **PWA** (`web/`): se instala desde Safari o Chrome en iPhone, Android y escritorio (React, Vite, hls.js).
 
-YonTV **no incluye contenido propio ni listas de canales**. Trae solo un catálogo de demostración con streams públicos y legales (DW, NHK World, RTVE, películas abiertas de Blender). El usuario es responsable de que las listas que agregue sean legales en su país.
+YonTV **no incluye contenido propio ni listas de canales**. Trae solo un catálogo de demostración con streams públicos y legales: emisoras en abierto (DW, RTVE 24h, Al Jazeera, NHK, TRT, France 24, Bloomberg, Señal Colombia), películas abiertas de Blender y cine clásico de dominio público servido por Archive.org (Nosferatu, Charade, D.O.A. y otras). El usuario es responsable de que las listas que agregue sean legales en su país.
 
 ## Funciones
 

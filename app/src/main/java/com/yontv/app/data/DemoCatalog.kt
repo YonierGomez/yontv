@@ -165,6 +165,72 @@ object DemoCatalog {
         ),
     )
 
+    private const val IA = "https://archive.org"
+
+    private fun classic(
+        id: String, title: String, description: String, year: Int, genre: String,
+        durationMin: Int, rating: String, item: String, file: String, accent: Long,
+    ) = Content(
+        id = id,
+        title = title,
+        kind = ContentKind.MOVIE,
+        description = description,
+        year = year,
+        genres = listOf(CLASSIC, genre),
+        durationMin = durationMin,
+        rating = rating,
+        posterUrl = "$IA/services/img/$item",
+        backdropUrl = "$IA/services/img/$item",
+        streamUrl = "$IA/download/$item/$file",
+        accent = accent,
+        source = "Dominio público · Archive.org",
+    )
+
+    private val classicMovies = listOf(
+        classic(
+            "night-of-the-living-dead", "Night of the Living Dead",
+            "Los muertos vuelven a la vida y un grupo de desconocidos se refugia en una granja de Pensilvania. " +
+                "El clásico de George A. Romero que inventó el cine de zombis moderno, en dominio público.",
+            1968, "Terror", 96, "+16",
+            "1968-night-of-the-living-dead", "Night%20of%20the%20Living%20Dead%20%281968%29%20English.mp4", 0xFF8E8E93,
+        ),
+        classic(
+            "plan-9", "Plan 9 from Outer Space",
+            "Unos alienígenas resucitan a los muertos para detener a la humanidad. La película de Ed Wood " +
+                "conocida como «la peor de la historia», convertida en clásico de culto de dominio público.",
+            1959, "Ciencia ficción", 79, "TP",
+            "film-plan-9-from-outer-space", "FILM---%20PLAN%209%20FROM%20OUTER%20SPACE.mp4", 0xFFFFD60A,
+        ),
+        classic(
+            "doa", "D.O.A.",
+            "Un contable envenenado tiene horas de vida para descubrir quién lo mató y por qué. " +
+                "Cine negro en estado puro, en dominio público.",
+            1949, "Cine negro", 83, "+12",
+            "doa-1950_202506", "DOA%201950.mp4", 0xFF5E5CE6,
+        ),
+        classic(
+            "nosferatu", "Nosferatu",
+            "El conde Orlok viaja a Alemania sembrando la peste. La primera gran adaptación del mito vampírico, " +
+                "dirigida por F. W. Murnau en la era del cine mudo. Dominio público.",
+            1922, "Terror", 94, "+12",
+            "nosferatu-1922_202611", "nosferatu%20%281922%29.mp4", 0xFFBF5AF2,
+        ),
+        classic(
+            "charade", "Charade",
+            "Una viuda en París descubre que su marido escondía una fortuna robada y que todos la persiguen. " +
+                "Cary Grant y Audrey Hepburn en el suspense más elegante de los sesenta. Dominio público.",
+            1963, "Suspense", 113, "TP",
+            "charade_fhd", "charade_fhd.mp4", 0xFFFF9F0A,
+        ),
+        classic(
+            "his-girl-friday", "His Girl Friday",
+            "Un editor hará lo que sea para que su exmujer y mejor reportera no lo deje por otro. " +
+                "La comedia de diálogos más rápidos de Howard Hawks, con Cary Grant y Rosalind Russell. Dominio público.",
+            1940, "Comedia", 92, "TP",
+            "HisGirlFriday", "MoviePowderPresentsHisGirlFriday_512kb.mp4", 0xFF30D158,
+        ),
+    )
+
     private fun live(id: String, title: String, category: String, url: String, accent: Long, description: String) =
         Content(
             id = id,
@@ -177,6 +243,7 @@ object DemoCatalog {
             source = "Señal pública en abierto",
         )
 
+    private const val CLASSIC = "Cine clásico"
     private const val NEWS_ES = "Noticias en español"
     private const val NEWS_WORLD = "Noticias internacionales"
 
@@ -216,10 +283,25 @@ object DemoCatalog {
             "https://dwamdstream103.akamaized.net/hls/live/2015526/dwstream103/index.m3u8", 0xFF004E88,
             "Deutsche Welle: documentales y actualidad internacional.",
         ),
+        live(
+            "senal-colombia", "Señal Colombia", "Televisión pública",
+            "https://streaming.rtvc.gov.co/TV_Senal_Colombia_live/smil:live.smil/playlist.m3u8", 0xFF64D2FF,
+            "El canal público de RTVC: cultura, noticias y entretenimiento de Colombia.",
+        ),
+        live(
+            "france24-en", "France 24 English", NEWS_WORLD,
+            "https://live.france24.com/hls/live/2037218/F24_EN_HI_HLS/master_500.m3u8", 0xFF0060AA,
+            "International news from Paris, in English.",
+        ),
+        live(
+            "bloomberg-us", "Bloomberg TV", "Negocios",
+            "https://bloomberg.com/media-manifest/streams/us.m3u8", 0xFF0A84FF,
+            "Business and markets news, live from New York.",
+        ),
     )
 
     val items: List<Content> = listOf(
         bigBuckBunny, elephantsDream, sintel, tearsOfSteel, angelOne, bipBop,
         blenderSeries, streamingLab,
-    ) + liveChannels
+    ) + classicMovies + liveChannels
 }
